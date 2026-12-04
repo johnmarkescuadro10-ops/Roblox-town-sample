@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'Video ID (e.g., 05_town_sample, 02_roblox_midnight, 04_roblox_day_house)'
+        description: 'Video ID (Video or Preview)'
         required: true
-        default: '05_town_sample'
+        default: 'Video'
 
 jobs:
   render:
@@ -26,7 +26,7 @@ jobs:
       - name: Install Linux Chrome dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libgl1 libegl1
 
       - name: Install project packages
         working-directory: code
@@ -34,7 +34,7 @@ jobs:
 
       - name: Render 3D Video
         working-directory: code
-        run: npx remotion render src/index.ts ${{ github.event.inputs.composition }} out.mp4 --gl=angle
+        run: npx remotion render src/index.ts ${{ github.event.inputs.composition }} out.mp4 --gl=swangle
 
       - name: Upload rendered MP4
         uses: actions/upload-artifact@v4
