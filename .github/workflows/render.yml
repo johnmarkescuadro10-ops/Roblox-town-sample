@@ -34,7 +34,7 @@ jobs:
 
       - name: Render 3D Video
         working-directory: code
-        run: npx remotion render src/index.ts ${{ github.event.inputs.composition }} out.mp4 --gl=swangle
+        run: npx remotion render src/index.ts ${{ github.event.inputs.composition }} out.mp4 --gl=swangle --timeout=180000 --concurrency=1
 
       - name: Upload rendered MP4
         uses: actions/upload-artifact@v4
